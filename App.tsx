@@ -58,33 +58,36 @@ const Header: React.FC<{ onLogout: () => void; onToggleMenu: () => void }> = ({ 
   return (
     <header className="flex items-center justify-between bg-white p-4 border-b border-slate-200 shrink-0 sticky top-0 z-30">
       <div className="flex items-center space-x-4">
-        <button onClick={onToggleMenu} className="text-slate-500 hover:text-slate-800 lg:hidden focus:outline-none p-1">
+        <button onClick={onToggleMenu} className="text-slate-500 hover:text-slate-800 lg:hidden focus:outline-none p-2 -ml-2 rounded-md hover:bg-slate-100">
           <MenuIcon className="w-6 h-6" />
         </button>
         <div className="flex items-center space-x-2">
           <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-          <h1 className="text-sm font-semibold text-slate-800 truncate max-w-[200px] sm:max-w-none">4GESTION ACADEMY - 4948188</h1>
+          <div className="flex flex-col">
+              <h1 className="text-sm font-semibold text-slate-800 truncate max-w-[150px] sm:max-w-none">4GESTION ACADEMY</h1>
+              <span className="text-[10px] text-slate-500 uppercase font-medium tracking-wider">Portail Simulateur</span>
+          </div>
         </div>
       </div>
       <div className="flex items-center space-x-5">
-        <button className="text-slate-500 hover:text-slate-800 relative">
+        <button className="text-slate-500 hover:text-slate-800 relative hidden sm:block">
           <BellIcon className="w-6 h-6" />
           <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
         </button>
         <div className="relative" ref={menuRef}>
           <button onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} className="flex items-center space-x-2 text-left focus:outline-none">
-            <div className="p-2 bg-slate-200 rounded-full text-slate-600">
-                <UserAvatarIcon className="w-6 h-6"/>
+            <div className="p-2 bg-slate-100 rounded-full text-slate-600 border border-slate-200">
+                <UserAvatarIcon className="w-5 h-5"/>
             </div>
             <div className="hidden md:block">
-              <p className="font-semibold text-sm text-slate-800">4GESTION ACADEMY</p>
-              <p className="text-xs text-slate-500">Administrateur</p>
+              <p className="font-semibold text-sm text-slate-800">Admin</p>
+              <p className="text-xs text-slate-500">Connecté</p>
             </div>
              <ChevronDownIcon className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
           </button>
           {isUserMenuOpen && (
              <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 ring-1 ring-black ring-opacity-5 border border-slate-100">
-              <a href="#" onClick={(e) => { e.preventDefault(); onLogout(); }} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">
+              <a href="#" onClick={(e) => { e.preventDefault(); onLogout(); }} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100 w-full text-left">
                 Déconnexion
               </a>
             </div>
@@ -125,8 +128,9 @@ const Sidebar: React.FC<{
         {/* Mobile Overlay */}
         {isOpen && (
             <div 
-                className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm transition-opacity" 
+                className="fixed inset-0 bg-slate-900/60 z-40 lg:hidden backdrop-blur-sm transition-opacity" 
                 onClick={onClose}
+                aria-hidden="true"
             />
         )}
         
@@ -138,7 +142,7 @@ const Sidebar: React.FC<{
             <div className="flex justify-center flex-1">
                 <CnssLogo />
             </div>
-            <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white focus:outline-none">
+            <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white focus:outline-none p-2">
                 <CloseIcon className="w-6 h-6" />
             </button>
         </div>

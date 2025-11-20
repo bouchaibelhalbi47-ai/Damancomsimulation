@@ -1,5 +1,5 @@
 {
   "name": "CNSS Portal Simulator",
-  "description": "A simulator of the DAMANCOM portal for calculating and managing CNSS (Caisse Nationale de Sécurité Sociale) contributions in Morocco, inspired by the official interface.",
+  "description": "Simulateur public du portail DAMANCOM pour la gestion des cotisations CNSS au Maroc.",
   "requestFramePermissions": []
 }

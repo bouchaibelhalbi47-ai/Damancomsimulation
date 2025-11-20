@@ -41,12 +41,12 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             setError('Identifiant ou mot de passe incorrect.');
             setIsLoading(false);
         }
-    }, 1000);
+    }, 800);
   };
 
   const handleFeatureNotAvailable = (e: React.MouseEvent) => {
     e.preventDefault();
-    alert("Cette fonctionnalité n'est pas disponible dans le simulateur.");
+    alert("Cette fonctionnalité n'est pas disponible dans le simulateur public.");
   };
 
   return (
@@ -55,14 +55,14 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
         <div className="flex flex-col items-center">
             <CnssLogo />
             <h2 className="mt-6 text-2xl font-bold text-center text-slate-900">
-                Authentification DAMANCOM
+                Portail DAMANCOM
             </h2>
             <p className="mt-2 text-sm text-center text-slate-600">
-                Connectez-vous à votre espace affilié.
+                Simulateur Public de Déclarations
             </p>
-            <div className="mt-3 px-3 py-2 bg-blue-50 border border-blue-100 rounded text-xs text-center text-blue-800 w-full">
-               <strong>Démonstration Publique</strong><br/>
-               Cliquez simplement sur "Se connecter" pour accéder.
+            <div className="mt-4 px-4 py-3 bg-sky-50 border border-sky-100 rounded-lg text-sm text-center text-sky-800 w-full shadow-sm">
+               <p className="font-semibold">👋 Bienvenue sur la démo publique</p>
+               <p className="mt-1 text-xs">Les identifiants sont pré-remplis. Cliquez simplement sur <strong>"Se connecter"</strong> pour tester l'application.</p>
             </div>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleLogin}>
@@ -75,7 +75,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
                 type="text"
                 autoComplete="username"
                 required
-                className="relative block w-full px-3 py-3 text-sm placeholder-slate-500 border rounded-md appearance-none border-slate-300 text-slate-900 focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10 disabled:bg-slate-50"
+                className="relative block w-full px-3 py-3 text-sm placeholder-slate-500 border rounded-md appearance-none border-slate-300 text-slate-900 focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10 disabled:bg-slate-50 transition-all"
                 placeholder="Identifiant"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -90,7 +90,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
                 type="password"
                 autoComplete="current-password"
                 required
-                className="relative block w-full px-3 py-3 text-sm placeholder-slate-500 border rounded-md appearance-none border-slate-300 text-slate-900 focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10 disabled:bg-slate-50"
+                className="relative block w-full px-3 py-3 text-sm placeholder-slate-500 border rounded-md appearance-none border-slate-300 text-slate-900 focus:outline-none focus:ring-sky-500 focus:border-sky-500 focus:z-10 disabled:bg-slate-50 transition-all"
                 placeholder="Mot de passe"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -99,26 +99,22 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             </div>
           </div>
           
-          {error && <p className="text-sm text-red-600 text-center">{error}</p>}
-
-          <div className="flex items-center justify-between text-sm">
-             <a href="#" onClick={handleFeatureNotAvailable} className="font-medium text-sky-600 hover:text-sky-500">
-                Identifiant oublié ?
-              </a>
-            <a href="#" onClick={handleFeatureNotAvailable} className="font-medium text-sky-600 hover:text-sky-500">
-                Mot de passe oublié ?
-            </a>
-          </div>
+          {error && <p className="text-sm text-red-600 text-center animate-pulse">{error}</p>}
 
           <div>
             <button
               type="submit"
               disabled={isLoading}
-              className="relative flex justify-center w-full px-4 py-3 text-sm font-semibold text-white bg-[#00A99D] rounded-md group hover:bg-[#00877E] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00A99D] transition-all disabled:bg-slate-400 disabled:cursor-not-allowed"
+              className="relative flex justify-center w-full px-4 py-3 text-sm font-semibold text-white bg-[#00A99D] rounded-md group hover:bg-[#00877E] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00A99D] transition-all duration-200 disabled:bg-slate-400 disabled:cursor-not-allowed shadow-md hover:shadow-lg transform active:scale-95"
             >
               {isLoading && <SpinnerIcon />}
-              {isLoading ? 'Connexion...' : 'Se connecter'}
+              {isLoading ? 'Connexion en cours...' : 'Se connecter (Accès Public)'}
             </button>
+          </div>
+          
+          <div className="flex items-center justify-between text-xs text-slate-400 pt-4 border-t border-slate-100">
+            <span>Simulateur v1.2.0 (Public)</span>
+            <span>&copy; 2025 CNSS</span>
           </div>
         </form>
       </div>
