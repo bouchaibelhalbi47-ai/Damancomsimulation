@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { CalculationResult, EmployeeInput } from './types';
 import { SALARY_CAP, EMPLOYEE_SOCIAL_BENEFITS_RATE, EMPLOYEE_AMO_RATE, EMPLOYER_FAMILY_ALLOWANCE_RATE, EMPLOYER_SOCIAL_BENEFITS_RATE, EMPLOYER_AMO_BASE_RATE, EMPLOYER_AMO_SOLIDARITY_RATE, EMPLOYER_TFP_RATE } from './constants';
@@ -37,9 +36,10 @@ const ArrowLeftIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} 
 const LocationIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>;
 const PhoneIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>;
 const MailIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>;
+const CloseIcon = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>;
 
 // --- LAYOUT COMPONENTS ---
-const Header: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
+const Header: React.FC<{ onLogout: () => void; onToggleMenu: () => void }> = ({ onLogout, onToggleMenu }) => {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -56,14 +56,14 @@ const Header: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
   }, [menuRef]);
 
   return (
-    <header className="flex items-center justify-between bg-white p-4 border-b border-slate-200 shrink-0">
+    <header className="flex items-center justify-between bg-white p-4 border-b border-slate-200 shrink-0 sticky top-0 z-30">
       <div className="flex items-center space-x-4">
-        <button className="text-slate-500 hover:text-slate-800 lg:hidden">
+        <button onClick={onToggleMenu} className="text-slate-500 hover:text-slate-800 lg:hidden focus:outline-none p-1">
           <MenuIcon className="w-6 h-6" />
         </button>
         <div className="flex items-center space-x-2">
-          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-          <h1 className="text-sm font-semibold text-slate-800">4GESTION ACADEMY - 4948188</h1>
+          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+          <h1 className="text-sm font-semibold text-slate-800 truncate max-w-[200px] sm:max-w-none">4GESTION ACADEMY - 4948188</h1>
         </div>
       </div>
       <div className="flex items-center space-x-5">
@@ -72,18 +72,18 @@ const Header: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
           <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
         </button>
         <div className="relative" ref={menuRef}>
-          <button onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} className="flex items-center space-x-2 text-left">
+          <button onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} className="flex items-center space-x-2 text-left focus:outline-none">
             <div className="p-2 bg-slate-200 rounded-full text-slate-600">
                 <UserAvatarIcon className="w-6 h-6"/>
             </div>
-            <div>
+            <div className="hidden md:block">
               <p className="font-semibold text-sm text-slate-800">4GESTION ACADEMY</p>
               <p className="text-xs text-slate-500">Administrateur</p>
             </div>
              <ChevronDownIcon className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
           </button>
           {isUserMenuOpen && (
-             <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 ring-1 ring-black ring-opacity-5">
+             <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 ring-1 ring-black ring-opacity-5 border border-slate-100">
               <a href="#" onClick={(e) => { e.preventDefault(); onLogout(); }} className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-100">
                 Déconnexion
               </a>
@@ -98,86 +98,126 @@ const Header: React.FC<{ onLogout: () => void }> = ({ onLogout }) => {
 const Sidebar: React.FC<{
   activeView: string;
   setActiveView: (view: AppView) => void;
-}> = ({ activeView, setActiveView }) => {
+  isOpen: boolean;
+  onClose: () => void;
+}> = ({ activeView, setActiveView, isOpen, onClose }) => {
   const [isDeclarationOpen, setDeclarationOpen] = useState(true);
   const [isPaymentOpen, setPaymentOpen] = useState(true);
 
+  const handleNavClick = (view: AppView) => {
+    setActiveView(view);
+    if (window.innerWidth < 1024) {
+        onClose();
+    }
+  };
+
   const navItemClasses = "flex items-center px-4 py-2.5 text-sm font-medium rounded-md transition-colors duration-200";
-  const activeClasses = "bg-[#00A9E0] text-white";
-  const inactiveClasses = "text-slate-300 hover:bg-slate-700 hover:text-white";
-  const subItemActiveClasses = "text-white font-semibold";
-  const subItemInactiveClasses = "text-slate-400 hover:text-white";
+  const activeClasses = "bg-[#00A9E0] text-white shadow-sm";
+  const inactiveClasses = "text-slate-300 hover:bg-slate-800 hover:text-white";
+  const subItemActiveClasses = "text-white font-semibold pl-11";
+  const subItemInactiveClasses = "text-slate-400 hover:text-white pl-11";
 
   const isDeclarationActive = ['newDeclaration', 'results'].includes(activeView);
   const isPaymentActive = ['payment', 'success'].includes(activeView);
 
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-[#0F1A3E] text-white shrink-0">
-      <div className="flex items-center justify-center h-16 border-b border-slate-700">
-        <CnssLogo />
-      </div>
-      <nav className="flex-1 px-4 py-6 space-y-2">
-        <a href="#" onClick={() => setActiveView('dashboard')} className={`${navItemClasses} ${activeView === 'dashboard' ? activeClasses : inactiveClasses}`}>
-          <DashboardIcon className="w-5 h-5 mr-3" /> Tableau de bord
-        </a>
+    <>
+        {/* Mobile Overlay */}
+        {isOpen && (
+            <div 
+                className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden backdrop-blur-sm transition-opacity" 
+                onClick={onClose}
+            />
+        )}
         
-        <div>
-          <button onClick={() => setDeclarationOpen(!isDeclarationOpen)} className={`w-full ${navItemClasses} ${isDeclarationActive ? activeClasses : inactiveClasses}`}>
-            <DeclarationIcon className="w-5 h-5 mr-3" />
-            <span className="flex-1 text-left">Télé-Déclaration</span>
-            <ChevronDownIcon className={`w-5 h-5 transition-transform ${isDeclarationOpen ? 'rotate-180' : ''}`} />
-          </button>
-          {isDeclarationOpen && (
-            <div className="pl-8 pt-2 space-y-2">
-              <a href="#" onClick={() => setActiveView('newDeclaration')} className={`block text-sm ${activeView === 'newDeclaration' ? subItemActiveClasses : subItemInactiveClasses}`}>Nouvelle Déclaration</a>
-              <a href="#" onClick={() => setActiveView('results')} className={`block text-sm ${activeView === 'results' ? subItemActiveClasses : subItemInactiveClasses}`}>Suivi de la Télédéclaration</a>
+        <aside className={`
+            fixed lg:static inset-y-0 left-0 z-50 w-64 bg-[#0F1A3E] text-white shrink-0 transform transition-transform duration-300 ease-in-out flex flex-col shadow-xl lg:shadow-none
+            ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+        `}>
+        <div className="flex items-center justify-between h-16 border-b border-slate-700 px-4">
+            <div className="flex justify-center flex-1">
+                <CnssLogo />
             </div>
-          )}
+            <button onClick={onClose} className="lg:hidden text-slate-400 hover:text-white focus:outline-none">
+                <CloseIcon className="w-6 h-6" />
+            </button>
         </div>
+        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('dashboard'); }} className={`${navItemClasses} ${activeView === 'dashboard' ? activeClasses : inactiveClasses}`}>
+            <DashboardIcon className="w-5 h-5 mr-3" /> Tableau de bord
+            </a>
+            
+            <div>
+            <button onClick={() => setDeclarationOpen(!isDeclarationOpen)} className={`w-full ${navItemClasses} ${isDeclarationActive ? activeClasses : inactiveClasses} justify-between`}>
+                <div className="flex items-center">
+                    <DeclarationIcon className="w-5 h-5 mr-3" />
+                    <span>Télé-Déclaration</span>
+                </div>
+                <ChevronDownIcon className={`w-4 h-4 transition-transform ${isDeclarationOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {isDeclarationOpen && (
+                <div className="mt-1 space-y-1">
+                <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('newDeclaration'); }} className={`block py-2 text-sm rounded-md ${activeView === 'newDeclaration' ? subItemActiveClasses : subItemInactiveClasses}`}>Nouvelle Déclaration</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('results'); }} className={`block py-2 text-sm rounded-md ${activeView === 'results' ? subItemActiveClasses : subItemInactiveClasses}`}>Suivi de la Télédéclaration</a>
+                </div>
+            )}
+            </div>
 
-        <div>
-          <button onClick={() => setPaymentOpen(!isPaymentOpen)} className={`w-full ${navItemClasses} ${isPaymentActive ? activeClasses : inactiveClasses}`}>
-            <PaymentIcon className="w-5 h-5 mr-3" />
-            <span className="flex-1 text-left">Télé-Paiement</span>
-            <ChevronDownIcon className={`w-5 h-5 transition-transform ${isPaymentOpen ? 'rotate-180' : ''}`} />
-          </button>
-          {isPaymentOpen && (
-            <div className="pl-8 pt-2 space-y-2">
-               <a href="#" onClick={() => setActiveView('payment')} className={`block text-sm ${activeView === 'payment' ? subItemActiveClasses : subItemInactiveClasses}`}>Effectuer un paiement</a>
-               <a href="#" onClick={() => setActiveView('success')} className={`block text-sm ${activeView === 'success' ? subItemActiveClasses : subItemInactiveClasses}`}>Suivi des paiements</a>
+            <div>
+            <button onClick={() => setPaymentOpen(!isPaymentOpen)} className={`w-full ${navItemClasses} ${isPaymentActive ? activeClasses : inactiveClasses} justify-between`}>
+                 <div className="flex items-center">
+                    <PaymentIcon className="w-5 h-5 mr-3" />
+                    <span>Télé-Paiement</span>
+                </div>
+                <ChevronDownIcon className={`w-4 h-4 transition-transform ${isPaymentOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {isPaymentOpen && (
+                <div className="mt-1 space-y-1">
+                <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('payment'); }} className={`block py-2 text-sm rounded-md ${activeView === 'payment' ? subItemActiveClasses : subItemInactiveClasses}`}>Effectuer un paiement</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('success'); }} className={`block py-2 text-sm rounded-md ${activeView === 'success' ? subItemActiveClasses : subItemInactiveClasses}`}>Suivi des paiements</a>
+                </div>
+            )}
             </div>
-          )}
+        </nav>
+        <div className="p-4 border-t border-slate-700">
+            <a href="#" onClick={(e) => { e.preventDefault(); handleNavClick('dashboard'); }} className="flex items-center text-slate-400 hover:text-white text-sm transition-colors">
+            <ArrowLeftIcon className="w-4 h-4 mr-2" />
+            Retour à l'accueil
+            </a>
         </div>
-      </nav>
-      <div className="p-4 border-t border-slate-700">
-        <a href="#" onClick={() => setActiveView('dashboard')} className="flex items-center text-slate-300 hover:text-white text-sm">
-          <ArrowLeftIcon className="w-4 h-4 mr-2" />
-          Retour à l'accueil
-        </a>
-      </div>
-    </aside>
+        </aside>
+    </>
   );
 }
 
 const Footer = () => {
   return (
-    <footer className="bg-[#0F1A3E] border-t border-slate-700 p-4 text-slate-300 text-xs shrink-0">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 text-center md:text-left">
-        <div className="flex items-start justify-center md:justify-start gap-2">
-          <LocationIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
-          <span>Boulevard Mohammed 5, Rue Pierre Parent N° 96 3éme Étage APT 31 Casablanca</span>
-        </div>
-        <div className="flex items-start justify-center md:justify-start gap-2">
-          <PhoneIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
-          <div>
-            <a href="tel:0664481924" className="block hover:text-white">06 64 48 19 24</a>
-            <a href="tel:0522304867" className="block hover:text-white">05 22 30 48 67</a>
+    <footer className="bg-[#0F1A3E] border-t border-slate-700 p-6 text-slate-300 text-xs shrink-0">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+        <div className="flex flex-col items-center md:items-start gap-2">
+          <div className="flex items-start gap-2">
+             <LocationIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
+             <span>Boulevard Mohammed 5, Rue Pierre Parent N° 96 3éme Étage APT 31 Casablanca</span>
           </div>
         </div>
-        <div className="flex items-start justify-center md:justify-start gap-2">
-          <MailIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
-          <a href="mailto:4gestion.acadimie@gmail.com" className="hover:text-white">4gestion.acadimie@gmail.com</a>
+        <div className="flex flex-col items-center md:items-start gap-2">
+            <div className="flex items-start gap-2">
+                <PhoneIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
+                <div>
+                    <a href="tel:0664481924" className="block hover:text-white transition-colors">06 64 48 19 24</a>
+                    <a href="tel:0522304867" className="block hover:text-white transition-colors">05 22 30 48 67</a>
+                </div>
+            </div>
         </div>
+        <div className="flex flex-col items-center md:items-start gap-2">
+            <div className="flex items-start gap-2">
+                <MailIcon className="w-4 h-4 text-slate-400 shrink-0 mt-0.5"/>
+                <a href="mailto:4gestion.acadimie@gmail.com" className="hover:text-white transition-colors break-all">4gestion.acadimie@gmail.com</a>
+            </div>
+        </div>
+      </div>
+      <div className="mt-6 pt-4 border-t border-slate-700/50 text-center text-slate-500">
+          &copy; {new Date().getFullYear()} CNSS Portal Simulator. Tous droits réservés.
       </div>
     </footer>
   );
@@ -185,10 +225,10 @@ const Footer = () => {
 
 // --- VIEW COMPONENTS ---
 const Breadcrumb: React.FC<{ items: string[] }> = ({ items }) => (
-    <nav className="flex items-center text-sm text-slate-500 mb-4" aria-label="Breadcrumb">
+    <nav className="flex items-center text-sm text-slate-500 mb-4 overflow-x-auto whitespace-nowrap pb-1" aria-label="Breadcrumb">
         {items.map((item, index) => (
             <React.Fragment key={index}>
-                {index > 0 && <ChevronRightIcon className="w-4 h-4 mx-1" />}
+                {index > 0 && <ChevronRightIcon className="w-4 h-4 mx-1 flex-shrink-0" />}
                 <span className={index === items.length - 1 ? 'font-semibold text-slate-700' : ''}>{item}</span>
             </React.Fragment>
         ))}
@@ -199,28 +239,36 @@ const DashboardView: React.FC<{ onFileImport: (file: File) => void; onManualEntr
     <div>
         <h1 className="text-2xl font-bold text-slate-800 mb-6">Tableau de bord</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-            <div className="bg-white p-5 rounded-lg shadow border border-slate-200/80">
-                <h3 className="font-semibold text-slate-800">Télé-Déclaration <span className="text-xs bg-slate-100 p-1 rounded">10/2025</span></h3>
-                <div className="mt-4 space-y-2 text-sm">
-                    <div className="flex justify-between"><span>Validées</span><span className="font-bold">1</span></div>
-                    <div className="flex justify-between"><span>En cours</span><span className="font-bold text-orange-600">1</span></div>
-                    <div className="flex justify-between"><span>Non prises en charge</span><span className="font-bold text-red-600">0</span></div>
+            <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                <h3 className="font-semibold text-slate-800 flex justify-between items-center">
+                    Télé-Déclaration 
+                    <span className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">10/2025</span>
+                </h3>
+                <div className="mt-4 space-y-3 text-sm">
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Validées</span><span className="font-bold text-slate-700">1</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>En cours</span><span className="font-bold text-orange-600">1</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Non prises en charge</span><span className="font-bold text-red-600">0</span></div>
                 </div>
             </div>
-             <div className="bg-white p-5 rounded-lg shadow border border-slate-200/80">
-                <h3 className="font-semibold text-slate-800">Télé-Paiement <span className="text-xs bg-slate-100 p-1 rounded">10/2025</span></h3>
-                 <div className="mt-4 space-y-2 text-sm">
-                    <div className="flex justify-between"><span>État de validation</span><span className="font-bold">1</span></div>
-                    <div className="flex justify-between"><span>État de paiement</span><span className="font-bold">1</span></div>
-                    <div className="flex justify-between"><span>Suspendus</span><span className="font-bold text-red-600">0</span></div>
+             <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                <h3 className="font-semibold text-slate-800 flex justify-between items-center">
+                    Télé-Paiement 
+                    <span className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">10/2025</span>
+                </h3>
+                 <div className="mt-4 space-y-3 text-sm">
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>État de validation</span><span className="font-bold text-slate-700">1</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>État de paiement</span><span className="font-bold text-slate-700">1</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Suspendus</span><span className="font-bold text-red-600">0</span></div>
                 </div>
             </div>
-             <div className="bg-white p-5 rounded-lg shadow border border-slate-200/80">
-                <h3 className="font-semibold text-slate-800">Immatriculation</h3>
-                 <div className="mt-4 space-y-2 text-sm">
-                    <div className="flex justify-between"><span>Validées</span><span className="font-bold">0</span></div>
-                    <div className="flex justify-between"><span>En cours</span><span className="font-bold text-orange-600">1</span></div>
-                    <div className="flex justify-between"><span>Rejetées</span><span className="font-bold text-red-600">0</span></div>
+             <div className="bg-white p-5 rounded-lg shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                <h3 className="font-semibold text-slate-800 flex justify-between items-center">
+                    Immatriculation
+                </h3>
+                 <div className="mt-4 space-y-3 text-sm">
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Validées</span><span className="font-bold text-slate-700">0</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>En cours</span><span className="font-bold text-orange-600">1</span></div>
+                    <div className="flex justify-between p-2 bg-slate-50 rounded"><span>Rejetées</span><span className="font-bold text-red-600">0</span></div>
                 </div>
             </div>
         </div>
@@ -265,6 +313,7 @@ export default function App() {
   const [activeView, setActiveView] = useState<AppView>('dashboard');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [declarationPeriod, setDeclarationPeriod] = useState({ month: '10', year: '2025' });
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const calculateCnss = (salary: number, fullName?: string, cnssNumber?: string, daysWorked?: number, motif?: string): CalculationResult => {
     const cappedSalary = Math.min(salary, SALARY_CAP);
@@ -443,12 +492,17 @@ export default function App() {
   };
   
   return (
-    <div className="flex h-screen bg-slate-100 text-slate-800 antialiased">
-      <Sidebar activeView={activeView} setActiveView={setActiveView} />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header onLogout={handleLogout} />
-        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-100 p-6">
-          <div className="max-w-7xl mx-auto">
+    <div className="flex h-screen bg-slate-100 text-slate-800 antialiased overflow-hidden">
+      <Sidebar 
+        activeView={activeView} 
+        setActiveView={setActiveView} 
+        isOpen={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+      />
+      <div className="flex-1 flex flex-col w-full h-full overflow-hidden">
+        <Header onLogout={handleLogout} onToggleMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-100 p-4 sm:p-6 scroll-smooth">
+          <div className="max-w-7xl mx-auto pb-10">
             {renderContent()}
           </div>
         </main>

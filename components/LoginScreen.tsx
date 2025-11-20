@@ -41,7 +41,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             setError('Identifiant ou mot de passe incorrect.');
             setIsLoading(false);
         }
-    }, 1500);
+    }, 1000);
   };
 
   const handleFeatureNotAvailable = (e: React.MouseEvent) => {
@@ -50,7 +50,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-slate-100">
+    <div className="flex items-center justify-center min-h-screen bg-slate-100 px-4">
       <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-xl shadow-lg">
         <div className="flex flex-col items-center">
             <CnssLogo />
@@ -60,6 +60,10 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
             <p className="mt-2 text-sm text-center text-slate-600">
                 Connectez-vous à votre espace affilié.
             </p>
+            <div className="mt-3 px-3 py-2 bg-blue-50 border border-blue-100 rounded text-xs text-center text-blue-800 w-full">
+               <strong>Démonstration Publique</strong><br/>
+               Cliquez simplement sur "Se connecter" pour accéder.
+            </div>
         </div>
         <form className="mt-8 space-y-6" onSubmit={handleLogin}>
           <div className="space-y-4 rounded-md shadow-sm">
